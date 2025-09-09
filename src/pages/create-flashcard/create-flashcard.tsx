@@ -1,18 +1,27 @@
-import AddCards from "../../components/add-cards";
-import GroupDescription from "../../components/group-description";
-import { useSelector } from "react-redux";
-import type { FlashCards } from "./create-flashcard-slice";
+import AddCards from "../../components/add-cards"
+import GroupDescription from "../../components/group-description"
+import { useDispatch, useSelector } from "react-redux"
+import { reset, type FlashCards } from "./create-flashcard-slice"
 
 export default function CreateFlashcard() {
   const myCards = useSelector(
     (state: { crateFlashCards: FlashCards }) => state.crateFlashCards
   );
+  const dispatch = useDispatch();
 
   const handleSubmit = () => {
+    if (
+      myCards.cards.some(
+        (card) => card.term === "" || card.defination === ""
+      ) ||
+      myCards.groupName === ""
+    )
+      return;
     const cards = JSON.parse(
       localStorage.getItem("myCards") || JSON.stringify([])
     );
     localStorage.setItem("myCards", JSON.stringify([...cards, myCards]));
+    dispatch(reset())
   };
 
   return (

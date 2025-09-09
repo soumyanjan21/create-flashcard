@@ -57,6 +57,11 @@ export const crateFlashcardSlice = createSlice({
       cards[action.payload.index][action.payload.field] = action.payload.value;
       state.cards = cards;
     },
+    reset: (state) => {
+       state.cards = [{ term:'', defination:''}]
+       state.description = ''
+       state.groupName = ''
+    }
   },
 });
 
@@ -67,6 +72,7 @@ export const {
   addCard,
   deleteCard,
   editCard,
+  reset
 } = crateFlashcardSlice.actions;
 
 export default crateFlashcardSlice.reducer;

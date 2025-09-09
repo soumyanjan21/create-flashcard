@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import DisplayImage from "./display-image";
 import { useDispatch } from "react-redux";
 import { editCard } from "../pages/create-flashcard/create-flashcard-slice";
@@ -17,8 +17,21 @@ export default function Card({
   const fileInputRef = useRef(null);
   const dispatch = useDispatch();
   const handleButtonClick = () => {
-    (fileInputRef.current! as HTMLInputElement).click(); 
+    (fileInputRef.current! as HTMLInputElement).click();
   };
+  const [touchedTerm, setTouchedTerm] = useState(false);
+  const [touchedDefination, setTouchedDefination] = useState(false);
+  const termRef = useRef<null | HTMLInputElement>(null);
+  const definationRef = useRef<null | HTMLInputElement>(null);
+
+  useEffect(() => {
+    termRef.current?.addEventListener("focus", () => {
+      setTouchedTerm(true);
+    });
+    definationRef.current?.addEventListener("focus", () => {
+      setTouchedDefination(true);
+    });
+  }, []);
 
   const handleTermChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     dispatch(
@@ -70,6 +83,9 @@ export default function Card({
           type="text"
           onChange={handleTermChange}
         ></input>
+        {card.term === "" && touchedTerm && (
+          <span className="text-red-600">This field is required</span>
+        )}
       </div>
       <div className="flex flex-col gap-1">
         <span>
@@ -80,6 +96,9 @@ export default function Card({
           value={card.defination}
           onChange={handleDefinationChange}
         ></textarea>
+        {card.defination === "" && touchedDefination && (
+          <span className="text-red-600">This field is required</span>
+        )}
       </div>
       <input
         type="file"
