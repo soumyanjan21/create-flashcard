@@ -21,6 +21,7 @@ export default function CreateFlashcard() {
       localStorage.getItem("myCards") || JSON.stringify([])
     );
     localStorage.setItem("myCards", JSON.stringify([...cards, myCards]));
+    console.log(localStorage.getItem("myCards"));
     dispatch(reset())
   };
 
