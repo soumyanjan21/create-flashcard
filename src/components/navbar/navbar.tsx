@@ -7,7 +7,7 @@ export default function Navbar() {
         <NavLinkItem routeDescription="Create New" route="/"></NavLinkItem>
         <NavLinkItem
           routeDescription="My Flashcards"
-          route="/flashcrads"
+          route="/flashcards"
         ></NavLinkItem>
       </nav>
       <hr className="relative bottom-1"></hr>

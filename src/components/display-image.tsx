@@ -3,6 +3,7 @@ import editIcon from "../assets/icon-edit.svg";
 import { useDispatch } from "react-redux";
 import { deleteCard } from "../pages/create-flashcard/create-flashcard-slice";
 
+
 // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
 export default function DisplayImage({
   src,
@@ -17,6 +18,9 @@ export default function DisplayImage({
   const handleDelete = () => {
     dispatch(deleteCard(index));
   };
+
+  console.log("Rendered Display Image Component");
+
   return (
     <div className="flex flex-row gap-2 mt-[1.7rem]">
       <img src={src} className="w-auto h-16" />

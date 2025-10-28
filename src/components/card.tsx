@@ -59,19 +59,14 @@ export default function Card({
   const handleFileChange = async (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
+    if(!event.target.files?.length) return ;
     const file = await toBase64(event.target.files?.[0] || new File([], ""));
-    const fileType = event.target.files?.[0]?.name.split(".").pop() || "";
-    console.log("fileType", fileType);
-
-    const base64String =
-      fileType === "svg"
-        ? `data:image/svg+xml;base64,${file}`
-        : `data:image/*;base64,${file}`;
+    
     dispatch(
       editCard({
         index: index,
         field: "image",
-        value: base64String,
+        value: file,
       })
     );
   };
@@ -121,7 +116,7 @@ export default function Card({
           index={index}
           handleEdit={handleButtonClick}
         />
-      )}
+      )} 
       {!card.image && (
         <button
           className="px-4 py-2 border-2 rounded-sm mt-[1.7rem]"

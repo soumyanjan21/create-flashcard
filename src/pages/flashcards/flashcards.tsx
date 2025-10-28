@@ -40,7 +40,7 @@ export default function Flashcards() {
             groupDescription={g.description}
             groupImage={groupImage}
             cardCount={g.cards.length}
-            onClick={() => navigate(`/flashcrad`, { state: g })}
+            onClick={() => navigate(`/flashcard`, { state: g })}
           />
         );
       })}
